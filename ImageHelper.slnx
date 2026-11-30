@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Isabekyan.ImageHelper.Tests/Isabekyan.ImageHelper.Tests.csproj" />
+  <Project Path="src/Isabekyan.ImageHelper/Isabekyan.ImageHelper.csproj" />
+</Solution>

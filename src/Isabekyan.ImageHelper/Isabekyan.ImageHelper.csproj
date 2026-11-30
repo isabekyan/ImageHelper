@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <!-- Consumers reference the package from the internal "backend" feed; bump Version and run
+       tools/Isabekyan.ImageHelper/imagehelper-pipeline.yaml to publish a change. -->
+  <PropertyGroup>
+    <PackageId>Isabekyan.ImageHelper</PackageId>
+    <Version>1.0.1</Version>
+    <Authors>Eduard Isabekyan</Authors>
+    <Description>Image operations over ImageSharp: EXIF auto-orientation, text watermark and JPEG preview.</Description>
+  </PropertyGroup>
+
+  <!-- ImageSharp 3.2+ validates a Six Labors license key at build time in every project that references it directly.
+       The key is a secret: it comes from the SIXLABORS_LICENSE_KEY environment variable (the full license string),
+       locally from the user environment and in the publish pipeline from a secret variable. -->
+  <PropertyGroup>
+    <SixLaborsLicenseKey>$(SIXLABORS_LICENSE_KEY)</SixLaborsLicenseKey>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.2.1" />
+    <PackageReference Include="SixLabors.ImageSharp.Drawing" Version="2.2.0" />
+  </ItemGroup>
+
+  <!-- Watermark font: Liberation Sans 2.1.5 (metric-compatible with Arial) under the SIL Open Font License 1.1,
+       which requires shipping the license text with the font. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\LiberationSans-Regular.ttf"
+                      LogicalName="Isabekyan.ImageHelper.Resources.LiberationSans-Regular.ttf" />
+    <None Include="Resources\LiberationSans-LICENSE.txt" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Isabekyan.ImageHelper.Tests" />
+  </ItemGroup>
+
+</Project>
